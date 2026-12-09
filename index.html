@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maple House — A Walkthrough · Maple Lane</title>
+<meta name="description" content="Maple House on Maple Lane — a single-storey, three-bedroom home. Walk room by room through the floor plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf6ef; --paper:#fffdf8; --ink:#2b2118; --muted:#7a6a58;
+    --walnut:#6b4226; --terra:#b4552d; --terra-dark:#96431f;
+    --line:#e4d9c6; --plan:#f1e8d8; --plan-line:#c9b896;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.55}
+  h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif}
+  a{color:var(--terra-dark)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{padding:56px 0 8px;text-align:left}
+  .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:600;color:var(--terra);margin-bottom:14px}
+  h1{font-size:clamp(2.6rem,6vw,4.2rem);font-weight:600;line-height:1.05}
+  .loc{font-size:1.15rem;color:var(--muted);margin-top:10px}
+  .price{font-family:'Fraunces',Georgia,serif;font-size:1.7rem;color:var(--walnut);margin-top:14px}
+  .price small{font-family:'Inter',sans-serif;font-size:.8rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-left:8px}
+  .intro{max-width:640px;margin-top:16px;color:#4c3f31;font-size:1.02rem}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px}
+  .facts span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.88rem;font-weight:500}
+  section{padding:34px 0}
+  h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:600;margin-bottom:8px}
+  .sub{color:var(--muted);max-width:620px;margin-bottom:24px}
+  .walk{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
+  @media (max-width:820px){.walk{grid-template-columns:1fr}}
+  .plan-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .plan-card p{font-size:.85rem;color:var(--muted);margin-top:12px;text-align:center}
+  svg.plan{width:100%;height:auto;display:block}
+  .room{cursor:pointer}
+  .room rect{fill:var(--plan);stroke:#c9b896;stroke-width:2;transition:fill .25s}
+  .room:hover rect{fill:#eadfc6}
+  .room.active rect{fill:var(--terra)}
+  .room text{font-family:'Inter',sans-serif;fill:var(--ink);pointer-events:none}
+  .room .rname{font-size:17px;font-weight:600}
+  .room .rdims{font-size:12.5px;fill:var(--muted)}
+  .room.active text{fill:#fff}
+  .room.active .rdims{fill:#f6ddcb}
+  .room:focus{outline:none}
+  .room:focus rect{stroke:var(--terra-dark);stroke-width:3}
+  .viewer{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .viewer figure{aspect-ratio:3/2;background:#e9dfca}
+  .viewer img{width:100%;height:100%;object-fit:cover;display:block}
+  .viewer .body{padding:22px 24px 24px}
+  .step{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:600}
+  .viewer h3{font-size:1.65rem;font-weight:600;margin:6px 0 2px}
+  .dims{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  .viewer ul{list-style:none}
+  .viewer li{padding:7px 0 7px 22px;position:relative;border-top:1px solid var(--line);font-size:.97rem;color:#43362a}
+  .viewer li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--terra)}
+  .navrow{display:flex;justify-content:space-between;align-items:center;padding:0 24px 22px}
+  .navbtn{background:var(--walnut);color:#fff;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
+  .navbtn:hover{background:var(--terra-dark)}
+  .navbtn:active{transform:scale(.97)}
+  .about p{max-width:680px;color:#4c3f31;margin-bottom:14px}
+  .details{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:8px}
+  .details div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .details dt{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .details dd{font-weight:600}
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:28px 0 40px;text-align:center;color:var(--muted);font-size:.92rem}
+  footer a{font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">For Sale · Concept Listing</p>
+    <h1>Maple House</h1>
+    <p class="loc">Maple Lane</p>
+    <p class="price">$485,000 <small>Asking price</small></p>
+    <p class="intro">A calm, single-storey home built around light and warm timber tones. Four honest rooms, a level garden, and nothing you do not need — walk through it below, one room at a time.</p>
+    <div class="facts">
+      <span>3 bedrooms</span><span>2 bathrooms</span><span>Single storey</span><span>Detached house</span><span>Level garden plot</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="walk-h">
+    <h2 id="walk-h">Walk the house</h2>
+    <p class="sub">Tap a room on the floor plan — or use the walk arrows — to step through Maple House room by room.</p>
+
+    <div class="walk">
+      <div class="plan-card">
+        <svg class="plan" viewBox="0 0 600 380" role="group" aria-label="Floor plan of Maple House. Choose a room to view it.">
+          <rect x="4" y="4" width="592" height="372" rx="10" fill="none" stroke="#a98f66" stroke-width="4"/>
+          <g class="room" data-room="1" tabindex="0" role="button" aria-pressed="false" aria-label="Kitchen, 4.6 metres by 3.4 metres">
+            <rect x="14" y="14" width="272" height="162" rx="6"/>
+            <text class="rname" x="34" y="86">Kitchen</text>
+            <text class="rdims" x="34" y="112">4.6 m × 3.4 m</text>
+          </g>
+          <g class="room" data-room="2" tabindex="0" role="button" aria-pressed="false" aria-label="Main Bedroom, 4.8 metres by 3.9 metres">
+            <rect x="296" y="14" width="290" height="162" rx="6"/>
+            <text class="rname" x="316" y="86">Main Bedroom</text>
+            <text class="rdims" x="316" y="112">4.8 m × 3.9 m</text>
+          </g>
+          <g class="room active" data-room="0" tabindex="0" role="button" aria-pressed="true" aria-label="Living Room, 5.4 metres by 4.2 metres">
+            <rect x="14" y="186" width="362" height="180" rx="6"/>
+            <text class="rname" x="34" y="268">Living Room</text>
+            <text class="rdims" x="34" y="294">5.4 m × 4.2 m</text>
+          </g>
+          <g class="room" data-room="3" tabindex="0" role="button" aria-pressed="false" aria-label="Bathroom, 3.1 metres by 2.4 metres">
+            <rect x="386" y="186" width="200" height="180" rx="6"/>
+            <text class="rname" x="406" y="268">Bathroom</text>
+            <text class="rdims" x="406" y="294">3.1 m × 2.4 m</text>
+          </g>
+        </svg>
+        <p>Floor plan — not to scale. Select a room to view it.</p>
+      </div>
+
+      <div class="viewer" aria-live="polite">
+        <figure><img id="room-img" src="https://images.pexels.com/photos/6510428/pexels-photo-6510428.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Living room with a large grey corner sofa, a leather pouf and sliding doors opening to a planted patio"></figure>
+        <div class="body">
+          <p class="step" id="room-step">Room 1 of 4</p>
+          <h3 id="room-name">Living Room</h3>
+          <p class="dims" id="room-dims">5.4 m × 4.2 m</p>
+          <ul id="room-features"></ul>
+        </div>
+        <div class="navrow">
+          <button class="navbtn" id="prev-btn" type="button">&#8592; Previous room</button>
+          <button class="navbtn" id="next-btn" type="button">Next room &#8594;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-h">
+    <h2 id="about-h">About the house</h2>
+    <p>Maple House sits on a quiet stretch of Maple Lane, behind a low hedge and a single maple tree that shades the front garden in summer. Inside, the plan is simple on purpose: the living spaces face the garden, the bedrooms sit at the quiet end of the house, and every room gets a real window.</p>
+    <p>The finishes lean warm — timber tones, stone worktops and soft carpet in the main bedroom — and the whole house is on one level, so daily life stays easy from the front door to the back garden.</p>
+    <dl class="details">
+      <div><dt>Type</dt><dd>Detached house</dd></div>
+      <div><dt>Storeys</dt><dd>1</dd></div>
+      <div><dt>Bedrooms</dt><dd>3</dd></div>
+      <div><dt>Bathrooms</dt><dd>2</dd></div>
+      <div><dt>Plot</dt><dd>Level garden plot</dd></div>
+      <div><dt>Street</dt><dd>Maple Lane</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <p>Built by Salman Khan · Peshawar, Pakistan<br>
+    <a href="https://salmankhanllc.github.io/salman-khan-portfolio/">Salman Khan — Portfolio</a></p>
+    <p style="margin-top:10px;font-size:.8rem">Interior photographs via Pexels. Maple House is a design concept.</p>
+  </footer>
+
+</div>
+
+<script>
+  var rooms = [
+    {
+      name: "Living Room",
+      dims: "5.4 m × 4.2 m",
+      img: "https://images.pexels.com/photos/6510428/pexels-photo-6510428.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      alt: "Living room with a large grey corner sofa, a leather pouf and sliding doors opening to a planted patio",
+      features: [
+        "Full-width sliding doors open to a small planted patio",
+        "Room for a large corner sofa and a separate reading chair",
+        "Wide glass keeps the room bright through the day"
+      ]
+    },
+    {
+      name: "Kitchen",
+      dims: "4.6 m × 3.4 m",
+      img: "https://images.pexels.com/photos/6636319/pexels-photo-6636319.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      alt: "Kitchen with white stone worktops, a marble splashback, walnut tall units and built-in ovens",
+      features: [
+        "White stone worktops with a marble splashback",
+        "Built-in oven, microwave and induction hob",
+        "Walnut tall units hide a full-height pantry"
+      ]
+    },
+    {
+      name: "Main Bedroom",
+      dims: "4.8 m × 3.9 m",
+      img: "https://images.pexels.com/photos/3935331/pexels-photo-3935331.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      alt: "Main bedroom with a large dark-wood bed, warm bedside lamps, soft carpet and a wide window",
+      features: [
+        "Fits a king bed with drawers and nightstands on both sides",
+        "Wide window with room for a reading chair",
+        "Soft carpet and a warm wall colour for a quiet feel"
+      ]
+    },
+    {
+      name: "Bathroom",
+      dims: "3.1 m × 2.4 m",
+      img: "https://images.pexels.com/photos/7167075/pexels-photo-7167075.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      alt: "Bathroom with a walk-in glass shower, a stone vanity with a wide inset basin and a large mirror",
+      features: [
+        "Walk-in glass shower with a rainfall head",
+        "Stone vanity with a wide inset basin",
+        "Heated towel rail and a large lit mirror"
+      ]
+    }
+  ];
+
+  var current = 0;
+  var imgEl = document.getElementById("room-img");
+  var nameEl = document.getElementById("room-name");
+  var dimsEl = document.getElementById("room-dims");
+  var stepEl = document.getElementById("room-step");
+  var featEl = document.getElementById("room-features");
+  var planRooms = document.querySelectorAll(".room");
+
+  // Preload the other room photographs so walking feels instant.
+  rooms.forEach(function (r) { var i = new Image(); i.src = r.img; });
+
+  function showRoom(index) {
+    current = ((index % rooms.length) + rooms.length) % rooms.length;
+    var r = rooms[current];
+    imgEl.src = r.img;
+    imgEl.alt = r.alt;
+    nameEl.textContent = r.name;
+    dimsEl.textContent = r.dims;
+    stepEl.textContent = "Room " + (current + 1) + " of " + rooms.length;
+    featEl.innerHTML = "";
+    r.features.forEach(function (f) {
+      var li = document.createElement("li");
+      li.textContent = f;
+      featEl.appendChild(li);
+    });
+    planRooms.forEach(function (el) {
+      var on = Number(el.getAttribute("data-room")) === current;
+      el.classList.toggle("active", on);
+      el.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  planRooms.forEach(function (el) {
+    el.addEventListener("click", function () { showRoom(Number(el.getAttribute("data-room"))); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showRoom(Number(el.getAttribute("data-room"))); }
+    });
+  });
+
+  document.getElementById("prev-btn").addEventListener("click", function () { showRoom(current - 1); });
+  document.getElementById("next-btn").addEventListener("click", function () { showRoom(current + 1); });
+
+  showRoom(0);
+</script>
+</body>
+</html>
